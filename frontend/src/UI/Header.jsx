@@ -1,0 +1,21 @@
+import UserAvatar from "../features/Authentication/UserAvatar";
+import useUser from "../features/Authentication/useUser";
+import HeaderMenu from "./HeaderMenu";
+
+function Header() {
+  const { isLoading } = useUser();
+  return (
+    <div className="bg-seconday-0 py-4 px-8 border-b border-seconday-200">
+      <div
+        className={`container xl:max-w-screen-xl flex items-center justify-end gap-x-8 ${
+          isLoading ? "blur-sm opacity-50" : ""
+        }`}
+      >
+        <UserAvatar />
+        <HeaderMenu />
+      </div>
+    </div>
+  );
+}
+
+export default Header;
